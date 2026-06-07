@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Looner Online Services</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:pink;
+    color:#333;
+}
+
+/* HEADER */
+
+header{
+    background:#2c3e50;
+    color:green;
+    text-align:center;
+    padding:20px;
+}
+
+/* MENU */
+
+nav{
+    background:#444;
+    padding:12px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:10px;
+}
+
+/* MAIN */
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:8px;
+}
+
+/* IMAGES & VIDEO */
+
+img, video{
+    width:100%;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+/* FORM */
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+
+button{
+    background:#2c3e50;
+    color:blue;
+    border:none;
+    padding:10px 20px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+/* WEBSITE BUTTON */
+
+.share-btn{
+    display:inline-block;
+    background:#2c3e50;
+    color:white;
+    padding:10px 20px;
+    text-decoration:none;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>Looner Online Services</h1>
+
+    <p>Images, Videos and Information</p>
+
+</header>
+
+<!-- MENU -->
+
+<nav>
+
+    <a href="#">Home</a>
+
+    <a href="#admin">Admin</a>
+
+    <a href="#contact">Contact</a>
+
+</nav>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Welcome</h2>
+
+        <p>
+            Welcome to Looner Online Services.
+            Here you can view photos, videos and updates.
+        </p>
+
+        <!-- WEBSITE LINK BUTTON -->
+
+        <a href="https://yourwebsite.netlify.app" target="_blank" class="share-btn">
+            View Website
+        </a>
+
+    </div>
+
+    <!-- SAMPLE PHOTO -->
+
+    <div class="card">
+
+        <h2>Sample Photo</h2>
+
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3" alt="photo">
+
+    </div>
+
+    <!-- SAMPLE VIDEO -->
+
+    <div class="card">
+
+        <h2>Sample Video</h2>
+
+        <video controls>
+
+            <source src="video.mp4" type="video/mp4">
+
+        </video>
+
+    </div>
+
+</div>
+
+<!-- ADMIN SECTION -->
+
+<div class="container" id="admin">
+
+    <div class="card">
+
+        <h2>Admin Panel</h2>
+
+        <input type="password" id="password" placeholder="Enter admin password">
+
+        <textarea id="text" placeholder="Write update here"></textarea>
+
+        <input type="file" id="photo" accept="image/*">
+
+        <input type="file" id="video" accept="video/*">
+
+        <button onclick="postContent()">Post</button>
+
+    </div>
+
+    <!-- POSTS -->
+
+    <div id="posts"></div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <p>Contact: 0796454386</p>
+    <p>Email: maingibenard63@gmail.com
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function postContent(){
+
+    let password = document.getElementById("password").value;
+
+    if(password !== "admin123"){
+
+        alert("Wrong Password");
+
+        return;
+    }
+
+    let text = document.getElementById("text").value;
+
+    let photo = document.getElementById("photo").files[0];
+
+    let video = document.getElementById("video").files[0];
+
+    let post = document.createElement("div");
+
+    post.classList.add("card");
+
+    let html = `<p>${text}</p>`;
+
+    // PHOTO
+
+    if(photo){
+
+        let reader = new FileReader();
+
+        reader.onload = function(e){
+
+            html += `<img src="${e.target.result}">`;
+
+            // VIDEO
+
+            if(video){
+
+                let vreader = new FileReader();
+
+                vreader.onload = function(v){
+
+                    html += `
+                    <video controls>
+                        <source src="${v.target.result}" type="video/mp4">
+                    </video>`;
+
+                    post.innerHTML = html;
+
+                    document.getElementById("posts").prepend(post);
+                }
+
+                vreader.readAsDataURL(video);
+
+            }
+            else{
+
+                post.innerHTML = html;
+
+                document.getElementById("posts").prepend(post);
+            }
+        }
+
+        reader.readAsDataURL(photo);
+
+    }
+    else{
+
+        post.innerHTML = html;
+
+        document.getElementById("posts").prepend(post);
+    }
+
+    // RESET
+
+    document.getElementById("text").value = "";
+
+    document.getElementById("photo").value = "";
+
+    document.getElementById("video").value = "";
+}
+
+</script>
+
+</body>
+</html>
